@@ -1409,6 +1409,12 @@ a.glass:hover {
 
 /* ---------- Responsive ---------- */
 
+/* ---------- Touch and panel habits on small screens ---------- */
+
+.glass {
+  touch-action: manipulation;
+}
+
 @media (max-width: 1000px) {
   .card-grid-3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1448,6 +1454,16 @@ a.glass:hover {
 
   .shot-strip {
     grid-template-columns: 1fr;
+  }
+
+  .shot-frame:not(.small) {
+    padding: 4px;
+    border-radius: 20px;
+  }
+
+  .shot-img {
+    border: 0;
+    overflow: hidden;
   }
 }
 
@@ -1500,6 +1516,10 @@ a.glass:hover {
 
   .hero-lead {
     font-size: 15px;
+  }
+
+  .glass {
+    border-radius: 18px;
   }
 }
 
