@@ -1,93 +1,214 @@
-import { Link } from 'react-router-dom'
+import GlassCard from '../components/GlassCard.jsx'
+import PageHead from '../components/PageHead.jsx'
+import { screenshots } from '../assets/images.js'
 import {
-  featureGroups,
-  statusBarItems,
-  springboardItems,
-  internalItems,
-  daemonItems,
+  daemonGroups,
+  extrasCards,
+  statusBarGroups,
+  statusBarNote,
+  tweakCategories,
 } from '../data/features.js'
+import {
+  DAEMON_COUNT,
+  IOS_RANGE,
+  TWEAK_COUNT,
+} from '../data/site.js'
+import {
+  CheckCircle,
+  External,
+  FileText,
+  Info,
+  Warning,
+} from '../components/icons.jsx'
 
-function Card({ icon, title, blurb, details }) {
-  return (
-    <article className="feature-card">
-      <div className="feature-icon" aria-hidden="true">
-        {icon}
-      </div>
-      <h3>{title}</h3>
-      <p>{blurb}</p>
-      <ul style={{ margin: '12px 0 0', paddingLeft: 18, color: 'var(--text-muted)', fontSize: 14 }}>
-        {details.map((d) => (
-          <li key={d} style={{ margin: '4px 0' }}>
-            {d}
-          </li>
-        ))}
-      </ul>
-    </article>
-  )
-}
-
-function Checklist({ title, items }) {
-  return (
-    <section className="roadmap-phase">
-      <div className="roadmap-phase-header">
-        <h2>{title}</h2>
-      </div>
-      <ul className="roadmap-list">
-        {items.map((item) => (
-          <li className="roadmap-item" key={item}>
-            <span className="roadmap-item-bullet" />
-            <span>{item}</span>
-          </li>
-        ))}
-      </ul>
-    </section>
-  )
-}
+const featureShots = [
+  { src: screenshots.tweaks, caption: 'Tweaks page with search and favorites' },
+  { src: screenshots.posterboard, caption: 'PosterBoard wallpapers and templates' },
+  { src: screenshots.statusBar, caption: 'Status Bar overrides with previews' },
+]
 
 export default function Features() {
   return (
-    <>
-      <div className="page-header">
-        <div className="container page-header-inner">
-          <div className="breadcrumb">
-            <Link to="/">Home</Link> / Features
-          </div>
-          <h1>Features</h1>
-          <p>
-            GoldenNugget supports iOS 26.2 – 27.0+. Customize wallpapers, the
-            status bar, Springboard, system internals, and daemons — all
-            jailbreak-free.
-          </p>
-        </div>
+    <div className="container page">
+      <PageHead
+        eyebrow="Features"
+        title="Everything GoldenNugget can do"
+        lead={`${IOS_RANGE} · jailbreak-free · ${TWEAK_COUNT} tweaks · ${DAEMON_COUNT} daemons. GoldenNugget runs on your own computer and gives the same tools on macOS, Windows and Linux.`}
+      />
+
+      <div className="shot-strip">
+        {featureShots.map((shot) => (
+          <figure key={shot.caption}>
+            <GlassCard className="shot-frame small">
+              <img
+                src={shot.src}
+                alt={shot.caption}
+                className="shot-img"
+                loading="lazy"
+                width="1000"
+                height="600"
+              />
+            </GlassCard>
+            <figcaption>{shot.caption}</figcaption>
+          </figure>
+        ))}
       </div>
 
-      <div className="container section">
-        <div className="section-header">
-          <span className="section-tag">Overview</span>
-          <h2>What you can do</h2>
+      <section className="section">
+        <div className="section-head">
+          <h2>Tweaks</h2>
+          <p>
+            {TWEAK_COUNT} switches, text fields and numbers in one list, sorted
+            into three categories. Each option has a short note that explains
+            what it does.
+          </p>
         </div>
-        <div className="feature-grid">
-          {featureGroups.map((f) => (
-            <Card key={f.title} {...f} />
+        <div className="card-grid-3">
+          {tweakCategories.map((category) => (
+            <GlassCard as="article" key={category.name} className="feature-card">
+              <div className="card-top">
+                <h3>{category.name}</h3>
+                <span className="count-chip">{category.count} options</span>
+              </div>
+              <p>{category.text}</p>
+              <ul className="plain-list">
+                {category.items.map((item) => (
+                  <li key={item}>
+                    <span className="dot" aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </GlassCard>
           ))}
         </div>
-      </div>
+      </section>
 
-      <div className="container section" style={{ borderBottom: 'none' }}>
-        <div className="section-header">
-          <span className="section-tag">Deep dive</span>
-          <h2>Full option lists</h2>
-          <p className="section-sub">
-            The complete, up-to-date set of tweaks available in the app.
+      <section className="section">
+        <div className="section-head">
+          <h2>Status Bar</h2>
+          <p>
+            Visual overrides for the status bar, with Lock Screen and Home
+            Screen previews inside the app.
           </p>
         </div>
-        <div style={{ display: 'grid', gap: 16 }}>
-          <Checklist title="Status Bar" items={statusBarItems} />
-          <Checklist title="Springboard Options" items={springboardItems} />
-          <Checklist title="Internal Options" items={internalItems} />
-          <Checklist title="Disable Daemons" items={daemonItems} />
+        <div className="group-grid">
+          {statusBarGroups.map((group) => (
+            <GlassCard as="article" key={group.title} className="group-card">
+              <h3>{group.title}</h3>
+              <ul className="plain-list compact">
+                {group.items.map((item) => (
+                  <li key={item}>
+                    <span className="dot" aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </GlassCard>
+          ))}
         </div>
-      </div>
-    </>
+        <div className="notice notice-info section-note">
+          <span className="notice-icon" aria-hidden="true">
+            <Info />
+          </span>
+          <p className="notice-text">{statusBarNote}</p>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="section-head">
+          <h2>Daemons</h2>
+          <p>
+            Turn off background services you do not need. The app lists all{' '}
+            {DAEMON_COUNT} daemons in 11 groups, says what each one affects,
+            and includes a one-tap recommended analytics set. Risky services are
+            marked.
+          </p>
+        </div>
+        <div className="card-grid-3">
+          {daemonGroups.map((group) => (
+            <GlassCard as="article" key={group.title} className="group-card">
+              <div className="card-top">
+                <h3>{group.title}</h3>
+                <span className="count-chip">
+                  {group.items.length} shown
+                </span>
+              </div>
+              <div className="tag-row">
+                {group.items.map((item) => (
+                  <span
+                    key={item.key}
+                    className={`tag ${item.note ? 'tag-danger' : ''}`}
+                    title={item.note || item.desc}
+                  >
+                    {item.title}
+                  </span>
+                ))}
+              </div>
+            </GlassCard>
+          ))}
+        </div>
+        <div className="notice notice-warning section-note">
+          <span className="notice-icon" aria-hidden="true">
+            <Warning />
+          </span>
+          <p className="notice-text">
+            Risky daemons such as ATWAKEUP and thermalmonitord can cause
+            interface restarts or instability. Read the note in the app before
+            you turn one off.
+          </p>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="section-head">
+          <h2>More tools</h2>
+          <p>
+            Wallpapers, templates, icons, passcodes and the companion app for
+            your iPhone.
+          </p>
+        </div>
+        <div className="card-grid-2">
+          {extrasCards.map((card) => (
+            <GlassCard as="article" key={card.title} className="feature-card">
+              <span className="feature-icon">
+                {card.image ? (
+                  <img src={card.image} alt="" loading="lazy" />
+                ) : (
+                  <FileText />
+                )}
+              </span>
+              <h3>{card.title}</h3>
+              <p>{card.text}</p>
+              {card.bullets ? (
+                <ul className="check-list">
+                  {card.bullets.map((bullet) => (
+                    <li key={bullet}>
+                      <CheckCircle />
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+              {card.links ? (
+                <p className="extra-links">
+                  {card.links.map((link) => (
+                    <a
+                      key={link.label}
+                      href={link.href}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <span>{link.label}</span>
+                      <External />
+                    </a>
+                  ))}
+                </p>
+              ) : null}
+            </GlassCard>
+          ))}
+        </div>
+      </section>
+    </div>
   )
 }

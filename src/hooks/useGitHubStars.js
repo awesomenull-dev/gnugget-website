@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
+import { REPO_URL } from '../data/site.js'
 
-const API_URL = 'https://api.github.com/repos/awesomenull-dev/GoldenNugget'
+const API_URL = 'https://api.github.com/repos/GoldensHQ/GoldenNugget'
 const POLL_MS = 5 * 60 * 1000
 
 export function useGitHubStars() {
@@ -45,3 +46,5 @@ export function formatStars(n) {
   }
   return String(n)
 }
+
+export { REPO_URL }

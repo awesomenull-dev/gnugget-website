@@ -1,12 +1,14 @@
 # GoldenNugget Website
 
-Landing site for [GoldenNugget](https://github.com/awesomenull-dev/GoldenNugget) — a jailbreak-free iOS 26.2–27.0+ customization tool. Built with **React + Vite**, dark GitHub-style theme.
+Landing site for [GoldenNugget](https://github.com/GoldensHQ/GoldenNugget) — a jailbreak-free iOS 26.2–27.0+ customization tool. Built with **React + Vite**.
+
+The site uses the GoldenNugget desktop app's fixed dark palette, Inter font, glass cards, buttons and accent blue from its QML widgets. The app artwork, screenshots and font are copied from the desktop repo (`src/assets/`).
 
 ## Pages
 
-- **/** — landing with features, requirements and quick start
-- **/features** — full tweak option lists (Status Bar, Springboard, Internal Options, Daemons)
-- **/roadmap** — project roadmap (9.3.3 transitional → 9.4-refactor → backlog)
+- **/** — centred hero with download buttons and an app screenshot, feature cards, facts and CTA
+- **/features** — screenshots, tweak categories, Status Bar options, daemon groups and extra tools
+- **/transparency** — principles, safety, workflow and accountability
 
 ## Develop
 
