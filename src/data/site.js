@@ -1,7 +1,7 @@
 export const APP_VERSION = '10.2 Beta 2'
 export const LATEST_STABLE = '10.1.2'
 export const IOS_RANGE = 'iOS 26.2 – 27.0+'
-export const TWEAK_COUNT = 353
+export const TWEAK_COUNT = 356
 export const DAEMON_COUNT = 302
 
 export const REPO_URL = 'https://github.com/GoldensHQ/GoldenNugget'
@@ -21,6 +21,7 @@ export const AUTHOR_URL = 'https://github.com/awesomenull-dev'
 export const NAV_LINKS = [
   { to: '/', label: 'Home', end: true },
   { to: '/features', label: 'Features' },
+  { to: '/docs', label: 'Docs' },
   { to: '/transparency', label: 'Transparency' },
   { to: '/build', label: 'TemplateBuild' },
 ]

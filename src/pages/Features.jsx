@@ -58,9 +58,11 @@ export default function Features() {
         <div className="section-head">
           <h2>Tweaks</h2>
           <p>
-            {TWEAK_COUNT} switches, text fields and numbers in one list, sorted
-            into three categories. Each option has a short note that explains
-            what it does.
+            {TWEAK_COUNT} switches, text fields and numbers in one list, grouped
+            into five sections. The cards below highlight Liquid Glass,
+            SpringBoard and Internal Options; PosterBoard (3 specs) and
+            Supervision (2 specs) sit beside them. Each option has a short note
+            that explains what it does.
           </p>
         </div>
         <div className="card-grid-3">
@@ -120,9 +122,9 @@ export default function Features() {
           <h2>Daemons</h2>
           <p>
             Turn off background services you do not need. The app lists all{' '}
-            {DAEMON_COUNT} daemons in 11 groups, says what each one affects,
+            {DAEMON_COUNT} daemons in 8 groups, says what each one affects,
             and includes a one-tap recommended analytics set. Risky services are
-            marked.
+            marked. The cards below show a sample from each group.
           </p>
         </div>
         <div className="card-grid-3">

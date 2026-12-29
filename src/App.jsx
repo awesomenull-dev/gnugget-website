@@ -5,6 +5,7 @@ import Home from './pages/Home.jsx'
 import Features from './pages/Features.jsx'
 import Transparency from './pages/Transparency.jsx'
 import Builder from './pages/Builder.jsx'
+import Docs from './docs/Docs.jsx'
 
 function BuilderEntry() {
   return (
@@ -25,6 +26,8 @@ function App() {
           <Route index element={<Home />} />
           <Route path="/features" element={<Features />} />
           <Route path="/transparency" element={<Transparency />} />
+          <Route path="/docs" element={<Docs />} />
+          <Route path="/docs/:slug" element={<Docs />} />
         </Route>
 
         {/* PWA standalone: only the TemplateBuild editor, no site chrome.

@@ -9,6 +9,7 @@ The site uses the GoldenNugget desktop app's fixed dark palette, Inter font, gla
 - **/** — centred hero with download buttons and an app screenshot, feature cards, facts and CTA
 - **/features** — screenshots, tweak categories, Status Bar options, daemon groups and extra tools
 - **/transparency** — principles, safety, workflow and accountability
+- **/docs** — full documentation with diagrams: overview, install, features, mobile app, how it works, file formats, recovery, CLI and development (`src/docs/`)
 
 ## Develop
 

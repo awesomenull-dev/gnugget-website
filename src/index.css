@@ -280,28 +280,6 @@ svg {
   background: var(--chip);
 }
 
-.topnav-docs {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  border: 0;
-  background: none;
-  font-family: inherit;
-  cursor: default;
-  opacity: 0.65;
-}
-
-.topnav-soon-tag {
-  padding: 1px 6px;
-  border-radius: 999px;
-  background: var(--chip);
-  color: var(--muted);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.4px;
-  text-transform: uppercase;
-}
-
 .topnav-actions {
   display: flex;
   align-items: center;

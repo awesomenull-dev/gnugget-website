@@ -28,15 +28,6 @@ export default function TopNav() {
               {link.label}
             </NavLink>
           ))}
-          <button
-            type="button"
-            className="topnav-link topnav-docs"
-            disabled
-            title="Documentation is coming soon"
-          >
-            Docs
-            <span className="topnav-soon-tag">Soon</span>
-          </button>
         </nav>
 
         <div className="topnav-actions">
